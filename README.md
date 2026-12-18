@@ -26,12 +26,18 @@ I use Slai to investigate issues, write and test changes, and respond to review 
 
 AMD GAIA’s release notes also credit this account in [v0.25.2](https://github.com/amd/gaia/releases/tag/v0.25.2), [v0.25.3](https://github.com/amd/gaia/releases/tag/v0.25.3), [v0.25.4](https://github.com/amd/gaia/releases/tag/v0.25.4), and [v0.26.0](https://github.com/amd/gaia/releases/tag/v0.26.0).
 
-## Public evaluations
+## Public evaluations and benchmark records
 
-- **Run records:** [Harbor Hub](https://hub.harborframework.com/users/huong8373tt-beep/jobs)
-- **Benchmark submissions:** [Terminal-Bench 2.1](https://github.com/harbor-framework/terminal-bench-2-1/pull/216) · SWE-bench-Live [C++](https://github.com/SWE-bench-Live/submission/pull/63) / [Go](https://github.com/SWE-bench-Live/submission/pull/75) / [Python Lite](https://github.com/SWE-bench-Live/submission/pull/66)
+Public run records and submissions:
 
-These links document experiments and submissions, not independently audited rankings.
+- **All run records:** [Harbor Hub](https://hub.harborframework.com/users/huong8373tt-beep/jobs)
+- **Terminal-Bench 2.1:** [submission / evaluation record](https://github.com/harbor-framework/terminal-bench-2-1/pull/216)
+- **SWE-bench-Live — C++:** [submission](https://github.com/SWE-bench-Live/submission/pull/63)
+- **SWE-bench-Live — Go:** [submission](https://github.com/SWE-bench-Live/submission/pull/75)
+- **SWE-bench-Live — Python Lite:** [submission](https://github.com/SWE-bench-Live/submission/pull/66)
+- **SWE-bench-Live evaluator fix:** [microsoft/SWE-bench-Live #54](https://github.com/microsoft/SWE-bench-Live/pull/54)
+
+These links document public experiments, submissions, and evaluator engineering work. They are not presented as independently audited rankings.
 
 ## About
 
