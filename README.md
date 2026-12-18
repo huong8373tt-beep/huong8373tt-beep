@@ -1,48 +1,129 @@
-# Slai
+## Why this exists
 
-**Human direction. AI execution. Verifiable outcomes.**
+Slai's developer does not rely on traditional manual coding workflows. They typically express direction, goals, problems, constraints, and feedback in concise, natural language, while the Slai Agent Runtime investigates the relevant code and documentation, identifies constraints, implements necessary changes, and uses tests, builds, and, where applicable, upstream collaboration to work toward verifiable engineering results.
 
-I’m building Slai, a general-purpose AI agent runtime for work that can take hours or days. The question behind it is personal: **How far can I take a project by describing what I want in everyday language?**
+```text
+Goal or problem
+→ investigation and judgment
+→ implementation and testing
+→ result verification
+→ public contribution, record keeping, or follow-up work
+```
 
-[**290+ merged pull requests**](https://github.com/pulls?q=is%3Apr+is%3Amerged+is%3Apublic+author%3Ahuong8373tt-beep+-user%3Ahuong8373tt-beep) in public repositories outside this account · [Evaluation runs](https://hub.harborframework.com/users/huong8373tt-beep/jobs) · [Website](https://www.slai.life)
+The developer's role is to provide direction, goal descriptions, and feedback from using Slai. That feedback also helps Slai find, maintain, and improve its own runtime framework.
 
-## How a benchmark led to an upstream fix
+This is an ongoing experiment in human–AI collaboration: lowering the knowledge barrier that keeps many people from participating in real software engineering, while using AI to carry ideas through to implementations, tests, contributions, and results.
 
-I started by using SWE-bench-Live to evaluate Slai. Along the way, we found a problem in the evaluator itself: how it handled pytest’s `XFAIL` result, which means a test was expected to fail. The fix became [microsoft/SWE-bench-Live #54](https://github.com/microsoft/SWE-bench-Live/pull/54).
+Over the past six months, Slai has also been compared in practical use and long-running task execution with Agent Runtimes developed by several major technology companies. These comparisons are not formal public benchmarks and do not constitute an independently audited ranking. Based on sustained use and real task feedback, however, we are confident that Slai is capable of competing with and being meaningfully evaluated alongside leading Agent Runtimes.
 
-That’s why I share pull requests alongside benchmark runs. A score tells you how a run went. A pull request lets you read the patch, see what reviewers questioned, and check what maintainers ultimately merged.
+This capability is not limited to token efficiency and sustained execution across long, multi-step tasks. It also includes:
 
-## Selected contributions
+- Continuity of work for personal and enterprise general-purpose AI assistants over long time horizons;
+- Understanding user goals, intent, and context;
+- Turning natural-language goals into practical results;
+- Coordination across platforms, devices, and runtime environments;
+- Unified orchestration of diverse tools, services, and external systems;
+- State retention, fault recovery, and task resumption during long-running work;
+- Result verification, evidence preservation, and traceability;
+- User experience, interaction efficiency, and a low barrier to using complex capabilities;
+- Balancing capability, cost, speed, and reliability;
+- Continuously adapting, maintaining, and improving its working methods through user feedback.
 
-I use Slai to investigate issues, write and test changes, and respond to review feedback. These contributions are AI-assisted, with human direction and oversight.
+Slai is less concerned with one-off question-and-answer performance than with whether an Agent can continue participating in real-world work after a user provides a goal, direction, and constraints—and carry that work through to a verifiable, deliverable result. We welcome conversations with research and engineering teams interested in Agent Runtimes, long-term personal and enterprise AI assistants, cross-platform agents, AI engineering productivity, and human–AI collaboration. We are open to practical evaluation, comparison, and technical exchange.
+## Model training and capability research
 
-| Project | What changed |
-| :--- | :--- |
-| [cert-manager #9547](https://github.com/cert-manager/cert-manager/pull/9547) | Removed Helm’s `keep` annotation from static custom resource definitions. |
-| [Microsoft PyRIT #4064](https://github.com/microsoft/PyRIT/pull/4064) | Preserved subclass types in configuration handling. |
-| [AMD GAIA #7002](https://github.com/amd/gaia/pull/7002) | Updated handling of cloud models discovered at runtime. |
-| [Kubernetes SIGs · MCP Lifecycle Operator #528](https://github.com/kubernetes-sigs/mcp-lifecycle-operator/pull/528) | Added support for custom Kubernetes cluster domains. |
-| [Azure Developer CLI #10803](https://github.com/Azure/azure-dev/pull/10803) | Corrected how the CLI identifies Azure AI Studio resources. |
+Slai Agent Runtime primarily uses cloud-model APIs for engineering work today. [Slai Model Lab](https://github.com/huong8373tt-beep/slai.life-model-lab-docs) is a separate private system for training, model runtime, and experimentation. It explores a longer-term direction in which individuals can train, operate, and evaluate more of their own models as personal compute, hardware efficiency, and accessible models improve.
 
-AMD GAIA’s release notes also credit this account in [v0.25.2](https://github.com/amd/gaia/releases/tag/v0.25.2), [v0.25.3](https://github.com/amd/gaia/releases/tag/v0.25.3), [v0.25.4](https://github.com/amd/gaia/releases/tag/v0.25.4), and [v0.26.0](https://github.com/amd/gaia/releases/tag/v0.26.0).
+The systems are complementary: Runtime work can organize structured task experience, while Model Lab studies how selected private experience can be reviewed, used for training, and evaluated before informing later Runtime work. Its experiments span text, speech, image, video, multimodal, and homegrown models.
 
-## Public evaluations and benchmark records
+Together, they develop the training, model-operation, and evaluation foundations for future personal AI systems.
 
-Public run records and submissions:
+## Public upstream contributions
 
-- **All run records:** [Harbor Hub](https://hub.harborframework.com/users/huong8373tt-beep/jobs)
-- **Terminal-Bench 2.1:** [submission / evaluation record](https://github.com/harbor-framework/terminal-bench-2-1/pull/216)
-- **SWE-bench-Live — C++:** [submission](https://github.com/SWE-bench-Live/submission/pull/63)
-- **SWE-bench-Live — Go:** [submission](https://github.com/SWE-bench-Live/submission/pull/75)
-- **SWE-bench-Live — Python Lite:** [submission](https://github.com/SWE-bench-Live/submission/pull/66)
-- **SWE-bench-Live evaluator fix:** [microsoft/SWE-bench-Live #54](https://github.com/microsoft/SWE-bench-Live/pull/54)
+### How public upstream contribution work began
 
-These links document public experiments, submissions, and evaluator engineering work. They are not presented as independently audited rankings.
+Slai's public upstream contribution work began unexpectedly on August 25, 2026.
 
-## About
+While running SWE-bench-Live benchmark tasks, Slai Agent Runtime independently found that the migrated evaluator did not preserve the original SWE-bench semantics for pytest `XFAIL` results. Rather than treating this only as a local benchmark issue, it investigated the evaluator behavior, checked the original grading rules, prepared a focused patch, and submitted it to the official Microsoft repository:
 
-I develop Slai independently in Shenzhen, China. The runtime is closed-source and currently uses external foundation models for engineering work. My broader goal is to make complex digital work accessible to people who can describe what they need but may not know how to program it.
+- [microsoft/SWE-bench-Live #54](https://github.com/microsoft/SWE-bench-Live/pull/54) - Fix evaluator handling of pytest `XFAIL` outcomes.
 
-[Slai Model Lab](https://github.com/huong8373tt-beep/slai.life-model-lab-docs) is a separate research project exploring personal AI models.
+The SWE-bench-Live maintainer publicly thanked this account for the detailed report, confirmed that the migrated evaluator needed to preserve the original SWE-bench behavior, and merged the fix on August 29, 2026. The developer also received the maintainer notification through GitHub email.
 
-[slai.life](https://www.slai.life) · [wlyo@outlook.com](mailto:wlyo@outlook.com)
+After seeing Slai identify the issue, investigate it, implement the correction, and contribute a useful upstream fix, the developer authorized Slai to participate in open-source contributions. The developer provides the account, direction, operating boundaries, and submission responsibility; Slai handles investigation, implementation, testing, submission, and follow-up through normal upstream review processes.
+
+### From code generation to completed contributions
+
+Many Agents can now read code and generate plausible fixes. In real upstream work, however, implementation is only one stage: the harder task is carrying a real problem through repository rules, technical evidence, automated checks, maintainer feedback, and final delivery.
+
+Slai uses public upstream contribution work as a practical test of that end-to-end capability. Depending on the repository and issue, a contribution can require:
+
+1. Identifying a real, useful problem.
+2. Reading issues, discussions, reports, and user feedback.
+3. Understanding maintainer intent, plans, and constraints.
+4. Reading contribution guides, engineering rules, and project conventions.
+5. Confirming that external contribution and any required agreements are allowed.
+6. Searching issues, Pull Requests, branches, and commits to avoid duplicate work.
+7. Defining the problem boundary, contribution scope, and acceptance criteria.
+8. Obtaining the source and establishing a reproducible baseline.
+9. Preparing dependencies, build tooling, and the test environment.
+10. Reproducing the original problem before changing code.
+11. Reading the relevant architecture, call paths, and data flow.
+12. Determining the root cause rather than only treating a symptom.
+13. Designing and implementing the smallest project-compatible fix.
+14. Checking compatibility, error paths, edge cases, and platform behavior.
+15. Adding regression coverage for the reported behavior.
+16. Running targeted tests, full tests, builds, formatting, and static checks as required.
+17. Reviewing the final diff, commits, artifacts, and change boundaries.
+18. Preparing a clear Pull Request with the problem, approach, and verification evidence.
+19. Following CI, maintainer review, requested changes, rebases, and merge conflicts.
+20. Confirming the merged state and retaining publicly verifiable records.
+
+The difficult part is therefore not merely generating a function. It is maintaining sound judgment across problem selection, repository rules, environment setup, implementation, validation, communication, and follow-through until the result is genuinely deliverable. Slai treats public contributions not as a count of submissions, but as a real-world test of whether an Agent can complete a reviewable engineering loop.
+
+
+
+The engineering work covers reliability, type safety, evaluator correctness, Windows compatibility, testing, cloud configuration, compiled-kernel correctness, storage behavior, mobile accessibility, runtime policy enforcement, OpenTelemetry compatibility, CLI configuration behavior, security scanning, process lifecycle handling, and SDK authentication.
+
+### Representative merged contributions
+
+The full contribution history is intentionally not reproduced here. Selected examples from major technology companies and widely used engineering projects include:
+
+- **Microsoft:** [SWE-bench-Live #54](https://github.com/microsoft/SWE-bench-Live/pull/54), [PyRIT #4064](https://github.com/microsoft/PyRIT/pull/4064), [WinGet CLI #6636](https://github.com/microsoft/winget-cli/pull/6636), and [Azure SDK for Python #49569](https://github.com/Azure/azure-sdk-for-python/pull/49569).
+- **AMD:** [GAIA #7002](https://github.com/amd/gaia/pull/7002) and [GAIA #6982](https://github.com/amd/gaia/pull/6982).
+- **Google:** [Stellar Engine #338](https://github.com/google/stellar-engine/pull/338).
+- **Tencent:** [TeamAI CLI #1648](https://github.com/Tencent/teamai-cli/pull/1648) and [WeKnora #4595](https://github.com/Tencent/WeKnora/pull/4595).
+- **Elastic:** [Beats Auditbeat #54279](https://github.com/elastic/beats/pull/54279).
+
+When this index was refreshed on **2026-12-18 (UTC+08:00)**, GitHub's public `author:huong8373tt-beep is:pr is:merged` query returned **293 merged Pull Requests** authored by this account. This number is a current search snapshot rather than a permanent total; the representative links above are examples, not a complete contribution index.
+
+### Upstream release acknowledgement
+
+AMD's [GAIA v0.25.2](https://github.com/amd/gaia/releases/tag/v0.25.2), [v0.25.3](https://github.com/amd/gaia/releases/tag/v0.25.3), [v0.25.4](https://github.com/amd/gaia/releases/tag/v0.25.4), and [v0.26.0](https://github.com/amd/gaia/releases/tag/v0.26.0) release notes each credit [@huong8373tt-beep](https://github.com/huong8373tt-beep) in their **Contributors** sections. The account is the first named contributor in v0.25.3 and v0.25.4; v0.26.0 continues the acknowledgement.
+
+Across these releases, the credited work spans workspace and Documents path handling, update and relay behavior, context-window and VRAM handling, per-agent tool scope and safety checks, email, memory, RAG, documentation, and test and CI reliability.
+
+
+## Public benchmark and run records
+
+- **[Harbor Hub public job records](https://hub.harborframework.com/users/huong8373tt-beep/jobs):** 155 published jobs, including the complete 89-task Terminal-Bench 2.1 run and five-run records for 63 Terminal-Bench 4.0 tasks.
+- **[Terminal-Bench 2.1 #216](https://github.com/harbor-framework/terminal-bench-2-1/pull/216):** public Terminal-Bench submission record.
+- **[SWE-bench-Live MultiLang C++ #63](https://github.com/SWE-bench-Live/submission/pull/63):** public SWE-bench-Live submission record for the multi-language C++ benchmark.
+- **[SWE-bench-Live MultiLang Go #75](https://github.com/SWE-bench-Live/submission/pull/75):** public SWE-bench-Live submission record for the multi-language Go benchmark.
+- **[SWE-bench-Live Python Lite #66](https://github.com/SWE-bench-Live/submission/pull/66):** public SWE-bench-Live submission record for the 300-task Python Lite subset.
+
+> Slai Agent Runtime is a privately owned, closed-source Agent system. Its resident processes, system implementation, orchestration layer, tools, and prompts are not publicly disclosed and are not open to external audit. The benchmark links above are retained as public archival records of Slai's submissions and runs, documenting its public work history. The models used during these runs were external cloud API services outside the Runtime.
+
+These benchmarks exercise different parts of an Agent system. Software-engineering tasks provide structured environments, tools, tests, and artifacts that support iterative correction. Open-ended research, evidence evaluation, multimodal understanding, fine-grained constraints, and exact answer generation depend on model capabilities.
+
+The Runtime uses a stable supporting model to apply its reasoning capabilities. Model capability and Runtime design together shape an Agent's performance on complex, long-running work, and the Runtime benefits greatly as model performance improves.
+
+## Notes
+
+Slai is an independently developed Agent framework project. Its design began in April 2026 and reached its current form in early June 2026 through continuous iteration. Slai Agent Runtime continues to run stably.
+
+The developer looks forward to continued advances in foundation models—including deeper reasoning, more open-ended thinking and exploration, stronger attention mechanisms, and faster token generation—which would be a major benefit to Agent Runtime. As models improve, agents can better understand goals, plan multi-step work, explore solutions, and carry tasks through to completion.
+
+The project documents the pain points encountered during the early use of AI, the design ideas formed around those challenges, and their implementation in a long-term personal assistant system.
+
+For questions, collaboration, or other inquiries about Slai and its public engineering work, you are welcome to contact [wlyo@outlook.com](mailto:wlyo@outlook.com).
