@@ -128,4 +128,12 @@ The [Terminal-Bench 2.1 run](https://github.com/harbor-framework/terminal-bench-
 
 Work on Slai began in April 2026. The first working version of the current design took shape in early June. Daily use still shapes what we build next.
 
-For questions, collaboration, or other inquiries about Slai and its public engineering work, you are welcome to contact [wlyo@outlook.com](mailto:wlyo@outlook.com).
+## Open to joining a team
+
+**I’m looking for a full-time role on a team building AI agents, agent runtimes, or developer tools.** I’m also interested in model training and inference on consumer hardware, and in embodied AI.
+
+I’ve built Slai independently, using my own hardware and external model APIs. My part is to decide what’s worth building, put each version to work, and spot the gaps between what passes a test and what actually helps. Slai writes the code and runs the tests. I’d love to work with people who enjoy challenging each other’s ideas and trying them out in real products.
+
+**I’ve seen how far one person can take an idea with an AI assistant. Now I’d love to see how far we could take it as a team.**
+
+What’s your team working on? I’d be happy to hear from you at [wlyo@outlook.com](mailto:wlyo@outlook.com). I also welcome research collaborations, technical partnerships, and questions about Slai.
